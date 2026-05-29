@@ -18,9 +18,9 @@ public class UserController {
     private UserRepository userRepository;
 
     @CrossOrigin(origins = "http://localhost:8000", allowCredentials = "true")
-    // =========================
-    // ✅ REGISTER USER (UPDATED)
-    // =========================
+   
+    //  REGISTER USER (UPDATED)
+   
     @PostMapping("/register")
     public ResponseEntity<?> registerUser(@RequestBody User user, HttpSession session) {
 
@@ -31,9 +31,9 @@ public class UserController {
         return ResponseEntity.ok(savedUser); // ✅ RETURN USER
     }
 
-    // =========================
-    // ✅ LOGIN USER (UPDATED)
-    // =========================
+  
+    //  LOGIN USER 
+   
     @PostMapping("/login")
     public ResponseEntity<?> loginUser(
             @RequestParam String username,
@@ -45,15 +45,15 @@ public class UserController {
         if (user != null) {
             session.setAttribute("user", user);
 
-            return ResponseEntity.ok(user); // ✅ RETURN USER OBJECT
+            return ResponseEntity.ok(user); //  RETURN USER OBJECT
         }
 
         return ResponseEntity.status(401).body("Invalid username or password");
     }
 
-    // =========================
-    // ✅ GET CURRENT USER (SESSION)
-    // =========================
+   
+    //  GET CURRENT USER (SESSION)
+    
     @GetMapping("/user")
     public ResponseEntity<?> getSessionUser(HttpSession session) {
 

@@ -17,19 +17,19 @@ public class ProductController {
         this.repo = repo;
     }
 
-    // ✅ USER PAGE → only active products
+    //  USER PAGE → only active products
     @GetMapping
     public List<Product> getActiveProducts() {
         return repo.findByActiveTrue();
     }
 
-    // ✅ ADMIN PAGE → all products
+    //  ADMIN PAGE → all products
     @GetMapping("/all")
     public List<Product> getAllProducts() {
         return repo.findAll();
     }
 
-    // ✅ ADD TO SHOP (activate)
+    //  ADD TO SHOP (activate)
     @PutMapping("/add/{id}")
     public void addToShop(@PathVariable Long id) {
         Product p = repo.findById(id).orElseThrow();
@@ -37,7 +37,7 @@ public class ProductController {
         repo.save(p);
     }
 
-    // ✅ REMOVE FROM SHOP (deactivate)
+    //  REMOVE FROM SHOP (deactivate)
     @PutMapping("/remove/{id}")
     public void removeFromShop(@PathVariable Long id) {
         Product p = repo.findById(id).orElseThrow();

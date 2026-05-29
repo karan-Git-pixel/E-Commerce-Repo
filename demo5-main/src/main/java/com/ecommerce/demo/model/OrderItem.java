@@ -18,13 +18,13 @@ public class OrderItem {
     @Column(name = "image_path")
     private String imagePath;
 
-    // 🔗 Many items belong to one order
+    //  Many items belong to one order
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "order_id")
     @JsonBackReference
     private Order order;
 
-    // ===== Getters & Setters =====
+    
 
     public Long getId() {
         return id;

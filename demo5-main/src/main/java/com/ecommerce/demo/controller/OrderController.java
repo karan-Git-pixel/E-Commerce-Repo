@@ -24,9 +24,8 @@ public class OrderController {
     @Autowired
     private OrderRepository orderRepository;
 
-    // ===============================
-    // ✅ PLACE ORDER
-    // ===============================
+   // PLACE ORDER
+
     @PostMapping("/place")
     public ResponseEntity<?> placeOrder(@RequestBody OrderRequest request,
                                         HttpSession session) {
@@ -42,7 +41,7 @@ public class OrderController {
             return ResponseEntity.status(401).body("User not logged in");
         }
 
-        // ✅ Debug logs
+        //  Debug logs
         System.out.println("✅ USER: " + user.getUsername());
         System.out.println("✅ ADDRESS: " + request.getAddress());
         System.out.println("✅ ITEMS: " + request.getItems());
@@ -52,17 +51,17 @@ public class OrderController {
         return ResponseEntity.ok(savedOrder);
     }
 
-    // ===============================
-    // ✅ ADMIN - GET ALL ORDERS
-    // ===============================
+    
+    //  ADMIN - GET ALL ORDERS
+    
     @GetMapping("/all")
     public List<Order> getAllOrders() {
         return orderRepository.findAllByOrderByCreatedAtDesc();
     }
 
-    // ===============================
-    // ✅ ADMIN - ACCEPT ORDER
-    // ===============================
+    
+    //  ADMIN - ACCEPT ORDER
+   
     @PostMapping("/accept/{id}")
     public ResponseEntity<?> acceptOrder(@PathVariable Long id) {
 
@@ -75,9 +74,9 @@ public class OrderController {
         return ResponseEntity.ok("Order accepted");
     }
 
-    // ===============================
-    // ✅ USER ORDERS
-    // ===============================
+    
+    //  USER ORDERS
+   
     @GetMapping("/my-orders")
     public ResponseEntity<?> getMyOrders(HttpSession session) {
 

@@ -15,14 +15,14 @@ import java.util.Map;
 @RequestMapping("/payment")
 public class PaymentController {
 
-    // ✅ Load payment page
+    //  Load payment page
     @GetMapping
     public String paymentPage(@RequestParam double amount, Model model) {
         model.addAttribute("amount", amount);
         return "paymentpage";
     }
 
-    // ✅ Process payment request (AJAX call)
+    //  Process payment request (AJAX call)
     @ResponseBody
     @PostMapping("/process")
     public ResponseEntity<Map<String, String>> processPayment(@RequestBody Map<String, String> paymentDetails) {
@@ -51,7 +51,7 @@ public class PaymentController {
         }
     }
 
-    // ✅ Razorpay handling
+    //  Razorpay handling (NEED TO WORK ON IT)..!
     private ResponseEntity<Map<String, String>> handleRazorpayPayment(Map<String, String> paymentDetails) {
 
         Map<String, String> response = new HashMap<>();
@@ -75,20 +75,20 @@ public class PaymentController {
         }
     }
 
-    // ✅ COD
+    //  COD
     private ResponseEntity<Map<String, String>> handleCashOnDelivery() {
         Map<String, String> response = new HashMap<>();
         response.put("message", "COD order placed successfully!");
-        response.put("redirectUrl", "/paymentsuccess"); // ✅ optional
+        response.put("redirectUrl", "/paymentsuccess"); 
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
-    // ✅ Dummy verification (replace later)
+    //  Dummy verification (replace later)
     private boolean verifyPaymentWithRazorpay(String razorpayPaymentId) {
         return true;
     }
 
-    // ✅ NEW: Success page mapping
+    //  NEW: Success page mapping
     @GetMapping("/payment-success")
     public String paymentSuccess(HttpServletRequest request) {
 

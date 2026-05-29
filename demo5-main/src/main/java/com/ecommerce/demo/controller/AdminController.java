@@ -32,9 +32,9 @@ public class AdminController {
         this.adminRepository = adminRepository;
     }
 
-    // =========================
-    // ✅ ADMIN LOGIN
-    // =========================
+   
+    //  ADMIN LOGIN
+    
     @PostMapping("/admin")
     @ResponseBody
     public ResponseEntity<String> login(
@@ -50,26 +50,22 @@ public class AdminController {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials");
     }
 
-    // =========================
-    // ✅ ADMIN ORDERS PAGE
-    // =========================
+    
+    //  ADMIN ORDERS PAGE
+    
     @GetMapping("/admin-orders")
     public String adminOrdersPage() {
         return "admin-orders";
     }
 
-    // =========================
-    // ✅ CUSTOMIZE PAGE (ALL PRODUCTS)
-    // =========================
+    //CUSTOMIZE PAGE FOR ALL PRODUCTS
     @GetMapping("/admin-customize")
     public String customizePage(Model model) {
         model.addAttribute("items", productRepository.findAll());   // ✅ FIXED
         return "admin-customize";
     }
 
-    // =========================
-    // ✅ UPDATE PRODUCT
-    // =========================
+   // UPDATE PRODUCTS
     @PostMapping("/update-item")
     @ResponseBody
     public ResponseEntity<String> updateItem(
@@ -107,25 +103,25 @@ public class AdminController {
             @RequestParam("image") MultipartFile image) {
 
         try {
-            // ✅ folder
+            //  folder
             String uploadDir = "uploads/";
             File dir = new File(uploadDir);
             if (!dir.exists()) dir.mkdirs();
 
-            // ✅ unique filename
+            //  unique filename
             String fileName = System.currentTimeMillis() + "_" + image.getOriginalFilename();
 
             Path filePath = Paths.get(uploadDir + fileName);
             Files.write(filePath, image.getBytes());
 
-            // ✅ SAVE PRODUCT
+            //  SAVE PRODUCT
             Product p = new Product();
             p.setName(name);
             p.setPrice(price);
             p.setCategory(category);
             p.setDescription(description);
 
-            // 🔥 VERY IMPORTANT
+            // VERY IMPORTANT
             p.setImagePath("/uploads/" + fileName);
             p.setActive(false);
 

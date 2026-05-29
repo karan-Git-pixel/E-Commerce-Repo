@@ -13,7 +13,7 @@ public class CartItemDto {
     @NotEmpty
     private String imagePath;
 
-    // ✅ ADD THIS
+    //  ADD THIS
     private int quantity;
 
     // Getters & Setters
@@ -42,7 +42,7 @@ public class CartItemDto {
         this.imagePath = imagePath;
     }
 
-    // ✅ NEW
+    //  NEW
     public int getQuantity() {
         return quantity;
     }

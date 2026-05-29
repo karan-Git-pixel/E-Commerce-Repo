@@ -31,12 +31,12 @@ public class OrderItemRequest {
         this.price = price;
     }
 
-    // ✅ NEW GETTER
+    
     public String getImagePath() {
         return imagePath;
     }
 
-    // ✅ NEW SETTER
+   
     public void setImagePath(String imagePath) {
         this.imagePath = imagePath;
     }

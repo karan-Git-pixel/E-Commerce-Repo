@@ -14,12 +14,12 @@ public class ContactService {
     @Autowired
     private ContactRepository contactRepository;
 
-    // ✅ Save message
+    //  Save message
     public void saveMessage(ContactMessage message) {
         contactRepository.save(message);
     }
 
-    // ✅ Get all messages
+    //  Get all messages
     public List<ContactMessage> getAllMessages() {
         return contactRepository.findAll();
     }

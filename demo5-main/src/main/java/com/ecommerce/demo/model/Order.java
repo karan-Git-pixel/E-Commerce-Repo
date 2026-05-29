@@ -18,14 +18,14 @@ public class Order {
 
     private Long userId;
     
-    private String username;   // ✅ ADD THIS
+    private String username;   //  ADD THIS
     private String address;  
 
     private String status;
 
     private double totalPrice;
 
-    // ✅ FIXED: Proper mapping
+    //  FIXED: Proper mapping
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
@@ -67,7 +67,7 @@ public class Order {
         return items;
     }
     
- // ✅ USERNAME
+ //  USERNAME
     public String getUsername() {
         return username;
     }
@@ -80,7 +80,7 @@ public class Order {
         this.items = items;
     }
 
-    // ✅ IMPORTANT
+    //  IMPORTANT
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
@@ -88,7 +88,7 @@ public class Order {
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
- // ✅ ADDRESS
+ //  ADDRESS
     public String getAddress() {
         return address;
     }

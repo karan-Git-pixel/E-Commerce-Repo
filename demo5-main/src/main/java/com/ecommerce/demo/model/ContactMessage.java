@@ -17,13 +17,13 @@ public class ContactMessage {
     private String email;
     private String message;
 
-    // ✅ getters
+    //  getters
     public Long getId() { return id; }
     public String getName() { return name; }
     public String getEmail() { return email; }
     public String getMessage() { return message; }
 
-    // ✅ setters
+    //  setters
     public void setId(Long id) { this.id = id; }
     public void setName(String name) { this.name = name; }
     public void setEmail(String email) { this.email = email; }

@@ -16,9 +16,9 @@ public class OrderService {
     @Autowired
     private OrderRepository orderRepository;
 
-    // ===============================
-    // ✅ PLACE ORDER (FIXED)
-    // ===============================
+    
+    //  PLACE ORDER (FIXED)
+   
     public Order placeOrder(OrderRequest request, User user) {
 
         Order order = new Order();
@@ -31,7 +31,7 @@ public class OrderService {
 
         List<OrderItem> itemList = new ArrayList<>();
 
-        // 🔥 Still store items (for display)
+        //  Still store items (for display)
         for (OrderItemRequest itemReq : request.getItems()) {
 
             OrderItem item = new OrderItem();
@@ -40,7 +40,6 @@ public class OrderService {
             item.setQuantity(itemReq.getQuantity());
             item.setPrice(itemReq.getPrice());
 
-            // 🔥 ADD THIS LINE
             item.setImagePath(itemReq.getImagePath());
 
             item.setOrder(order);
@@ -55,23 +54,23 @@ public class OrderService {
         return orderRepository.save(order);
     }
 
-    // ===============================
-    // ✅ GET ALL ORDERS (ADMIN)
-    // ===============================
+   
+    //  GET ALL ORDERS (ADMIN)
+    
     public List<Order> getOrders() {
         return orderRepository.findAll();
     }
 
-    // ===============================
-    // ✅ GET USER ORDERS
-    // ===============================
+   
+    //  GET USER ORDERS
+  
     public List<Order> getOrdersByUserId(Long userId) {
         return orderRepository.findByUserId(userId);
     }
 
-    // ===============================
-    // ✅ ACCEPT ORDER (ADMIN)
-    // ===============================
+    
+    //  ACCEPT ORDER (ADMIN)
+    
     public boolean acceptOrder(Long id) {
 
         Order order = orderRepository.findById(id).orElse(null);

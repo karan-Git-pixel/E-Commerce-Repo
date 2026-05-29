@@ -19,9 +19,9 @@ public class UserRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    // =========================
-    // ✅ SAVE USER (RETURN USER WITH ID)
-    // =========================
+   
+    //  SAVE USER (RETURN USER WITH ID)
+    
     public User saveUser(User user) {
 
         String sql = "INSERT INTO users (username, email, password) VALUES (?, ?, ?)";
@@ -36,18 +36,18 @@ public class UserRepository {
             return ps;
         }, keyHolder);
 
-        // ✅ GET GENERATED ID
+        //  GET GENERATED ID
         Number key = keyHolder.getKey();
         if (key != null) {
             user.setId(key.longValue());
         }
 
-        return user; // 🔥 VERY IMPORTANT
+        return user; 
     }
 
-    // =========================
-    // ✅ LOGIN USER
-    // =========================
+    
+    //  LOGIN USER
+   
     @SuppressWarnings("deprecation")
     public User findByUsernameAndPassword(String username, String password) {
 
@@ -71,14 +71,14 @@ public class UserRepository {
         }
     }
 
-    // =========================
-    // ✅ ROW MAPPER
-    // =========================
+    
+    //  ROW MAPPER
+   
     private RowMapper<User> userRowMapper() {
         return (rs, rowNum) -> {
             User user = new User();
 
-            user.setId(rs.getLong("id")); // 🔥 IMPORTANT
+            user.setId(rs.getLong("id"));
             user.setUsername(rs.getString("username"));
             user.setEmail(rs.getString("email"));
             user.setPassword(rs.getString("password"));

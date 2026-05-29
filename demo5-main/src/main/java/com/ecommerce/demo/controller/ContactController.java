@@ -9,20 +9,20 @@ import com.ecommerce.demo.model.ContactMessage;
 import com.ecommerce.demo.service.ContactService;
 
 @RestController
-@RequestMapping("/api")   // 🔥 IMPORTANT (fixes your issue)
+@RequestMapping("/api")   
 public class ContactController {
 
     @Autowired
     private ContactService contactService;
 
-    // ✅ Save message from Contact Page
+    //  Save message from Contact Page
     @PostMapping("/contact")
     public String saveMessage(@RequestBody ContactMessage message) {
         contactService.saveMessage(message);
         return "Message Saved Successfully";
     }
 
-    // ✅ Fetch all messages for Admin Dashboard
+    //  Fetch all messages for Admin Dashboard
     @GetMapping("/messages")
     public List<ContactMessage> getAllMessages() {
         return contactService.getAllMessages();
