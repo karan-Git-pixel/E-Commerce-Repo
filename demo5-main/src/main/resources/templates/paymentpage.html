@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300&display=swap">
+    <link rel="stylesheet" th:href="@{/css/paymentpage.css}">
+
+    <style>
+        .form-table {
+            width: 100%;
+        }
+
+        .form-table td {
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        .form-table label {
+            font-weight: bold;
+        }
+
+        .form-table input, .form-table textarea, .form-table select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .form-table input:focus, .form-table textarea:focus, .form-table select:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
+            outline: none;
+        }
+
+        button {
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        button:disabled {
+            background-color: #ccc;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Secure Payment Gateway</h1>
+
+        <div class="form-wrapper">
+
+            <!-- Shipping Address Form -->
+            <form id="address-form">
+                <h2>Shipping Address</h2>
+                <table class="form-table">
+                    <tr>
+                        <td><label for="name">Full Name & Number</label></td>
+                        <td><input type="text" id="name" name="name" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="address">Address</label></td>
+                        <td><textarea id="address" name="address" required></textarea></td>
+                    </tr>
+                    <tr>
+                        <td><label for="city">City</label></td>
+                        <td><input type="text" id="city" name="city" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="state">State</label></td>
+                        <td><input type="text" id="state" name="state" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="zipcode">Zip Code</label></td>
+                        <td><input type="text" id="zipcode" name="zipcode" required></td>
+                    </tr>
+                </table>
+            </form>
+
+            <!-- Payment Form -->
+            <form id="payment-form">
+                <h2>Payment Details</h2>
+                <table class="form-table">
+                    <tr>
+                        <td><label for="payment-method">Select Payment Method</label></td>
+                        <td>
+                            <select id="payment-method" name="paymentMethod" required>
+                                <option value="razorpay">UPI/Net Banking</option>
+                                <option value="cod">Cash on Delivery</option>
+                            </select>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><label for="amount">Amount</label></td>
+                        <td>
+                            <input type="text" id="amount" name="amount" readonly>
+                        </td>
+                    </tr>
+                </table>
+
+                <button type="button" id="pay-now" disabled>Confirm Order</button>
+            </form>
+
+        </div>
+
+        <p id="response-message" class="hidden">Processing your payment...</p>
+    </div>
+
+    <!-- ✅ EXISTING SCRIPT -->
+    <script th:src="@{/js/paymentpage.js}"></script>
+
+    <!-- ✅ ENABLE BUTTON WHEN ADDRESS VALID -->
+    <script>
+        const addressForm = document.getElementById('address-form');
+        const payNowButton = document.getElementById('pay-now');
+
+        addressForm.addEventListener('input', () => {
+            const formValid = [...addressForm.elements].every(input => input.checkValidity());
+            payNowButton.disabled = !formValid;
+        });
+    </script>
+
+    <!-- Set Amount  From Cart -->
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const amountFromCart = params.get("amount");
+
+        if (amountFromCart) {
+            document.getElementById("amount").value = amountFromCart;
+            console.log("Received Amount from Cart:", amountFromCart); // debug
+        }
+    </script>
+
+</body>
+</html>

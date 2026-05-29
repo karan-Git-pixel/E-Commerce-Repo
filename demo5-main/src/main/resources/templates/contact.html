@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" th:href="@{/css/contact.css}">
+</head>
+<body>
+
+    <h1 style="display: flex; justify-content: center; align-items: center;">
+        Contact ThinkCart
+    </h1>
+
+    <div class="container">
+
+        <!-- LEFT SIDE -->
+        <div class="contact-left" style="margin-top: 90px;">
+            <h1>Contact Us</h1>
+            <p><a href="mailto:dhanrajkaran680@gmail.com">dhanrajkaran680@gmail.com</a></p>
+            <p><a href="tel:+918018982170">+91 8018982170</a></p>
+        </div>
+
+        <!-- RIGHT SIDE (FORM) -->
+        <div class="contact-right">
+
+            
+            <form id="contact-form">
+
+                <input type="text" id="name" placeholder="Your Name" required>
+
+                <input type="email" id="email" placeholder="Your E-mail" required>
+
+                <textarea id="message" rows="6" placeholder="Your Message" required></textarea>
+
+                <button type="submit" class="btn btn2">Submit</button>
+
+            </form>
+			
+
+            <!-- MESSAGE DISPLAY -->
+            <span id="msg"></span>
+
+        </div>
+    </div>
+
+    <script th:src="@{/js/contact.js}"></script>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>My Orders</title>
+
+<link rel="stylesheet" th:href="@{/css/homedeli.css}">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+<style>
+/* Page */
+
+body {
+    margin: 0;
+    padding-top: 80px; /* prevents header overlap */
+    background: #f4f6fb;
+    font-family: Arial, sans-serif;
+}
+
+/*Page Title */
+.orders-container h2 {
+    color: #5a3cc8;
+    margin-bottom: 20px;
+}
+
+/* Grid */
+.orders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Card */
+.order-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+}
+
+.order-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Items */
+.item {
+    font-size: 14px;
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.item:last-child {
+    border-bottom: none;
+}
+
+/* Total */
+.order-card strong {
+    color: #333;
+}
+
+/* Status */
+.status {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.placed { color: orange; }
+.accepted { color: green; }
+.rejected { color: red; }
+
+/* Empty  Message */
+.empty {
+    text-align: center;
+    font-size: 18px;
+    color: gray;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">
+    <div class="logo">
+        <h2 class="site-name">ThinkCart</h2>
+    </div>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="/newpage">Home</a></li>
+            <li><a href="/product">Products</a></li>
+            <li><a href="/orders">My Orders</a></li>
+        </ul>
+    </nav>
+</div>
+
+<div class="orders-container">
+
+    <h2>📦 My Orders</h2>
+
+    <div id="orders-container" class="orders-grid"></div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    function loadOrders() {
+
+        fetch("/api/orders/my-orders", {
+            method: "GET",
+            credentials: "include" 
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Not logged in");
+            return res.json();
+        })
+        .then(orders => {
+
+            const container = document.getElementById("orders-container");
+            container.innerHTML = "";
+
+            if (!orders || orders.length === 0) {
+                container.innerHTML = "<div class='empty'>No orders yet</div>";
+                return;
+            }
+
+            orders.reverse();
+
+            orders.forEach(order => {
+				
+				console.log(order);
+                const card = document.createElement("div");
+                card.classList.add("order-card");
+
+                const date = order.createdAt
+                    ? new Date(order.createdAt).toLocaleString()
+                    : "N/A";
+
+                let itemsHTML = "";
+                order.items.forEach(item => {
+					itemsHTML += `
+					    <div class="item" style="display:flex; align-items:center; gap:10px;">
+					        
+					        <img src="${item.imagePath}" 
+					             style="width:50px; height:50px; object-fit:cover; border-radius:6px;">
+					        
+					        <div>
+					            📦 ${item.productName} 
+					            (x${item.quantity}) 
+					            - ₹${item.price}
+					        </div>
+
+					    </div>
+					`;
+                });
+
+                let statusClass = "";
+                let statusText = "";
+
+				if (order.status === "PENDING") {
+				    statusClass = "placed";
+				    statusText = "🕒 Waiting for Admin Approval";
+
+				} 	
+				else if (order.status === "ACCEPTED") {
+
+				    statusClass = "accepted";
+
+				    const orderDate = new Date(order.createdAt);
+				    const now = new Date();
+
+				    const diffHours = (now - orderDate) / (1000 * 60 * 60);
+
+				    // 📦 Delivery date = order + 1 day (after 24h logic)
+				    const deliveryDate = new Date(orderDate);
+				    deliveryDate.setDate(deliveryDate.getDate() + 1);
+
+				    if (now >= deliveryDate) {
+
+				        // ✅ FINAL STATUS
+				        statusText = "✅ Order Delivered Successfully";
+
+				    } else if (diffHours >= 24) {
+
+				        // 🚚 ARRIVING STATE
+				        statusText = `🚚 Arriving by ${deliveryDate.toDateString()}`;
+
+				    } else {
+
+				        // ⏳ INITIAL STATE
+				        statusText = "🚚 Order is Processing";
+				    }
+				} 
+				else {
+				    statusClass = "rejected";
+				    statusText = "❌ Order Rejected";
+				}
+
+				card.innerHTML = `
+				    <h3>Order #${order.id}</h3>
+				    <p><strong>Date:</strong> ${date}</p>
+
+				    <p><strong>Address:</strong> ${order.address || "N/A"}</p>   
+
+				    <div>${itemsHTML}</div>
+
+				    <p><strong>Total:</strong> ₹${order.totalPrice}</p>
+				    <p class="status ${statusClass}">${statusText}</p>
+				`;
+
+                container.appendChild(card);
+            });
+        })
+        .catch(err => {
+            console.error(err);
+            document.getElementById("orders-container").innerHTML =
+                "<div class='empty'>Please login first</div>";
+        });
+    }
+
+    loadOrders();
+    setInterval(loadOrders, 5000);
+});
+</script>
+
+</body>
+</html>

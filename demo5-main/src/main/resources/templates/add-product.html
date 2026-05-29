@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Product</title>
+
+	<style>
+	body {
+	    font-family: 'Segoe UI', sans-serif;
+	    background: linear-gradient(135deg, #f4f6fb, #eef1f7);
+	    margin: 0;
+	}
+
+	/* Top Right Dashboard Button */
+	.top-btn {
+	    position: fixed;
+	    top: 20px;
+	    right: 20px;
+
+	    background: linear-gradient(135deg, #ff7b00, #ff9500);
+	    color: white;
+
+	    padding: 10px 16px;
+	    border-radius: 10px;
+	    border: none;
+
+	    font-size: 14px;
+	    font-weight: 500;
+	    cursor: pointer;
+
+	    box-shadow: 0 6px 18px rgba(255, 123, 0, 0.3);
+	    transition: all 0.25s ease;
+
+	    z-index: 1000;
+	}
+
+	.top-btn:hover {
+	    transform: translateY(-2px);
+	}
+
+	/* Main Card */
+	.container {
+	    max-width: 520px;
+	    margin: 80px auto;
+
+	    background: white;
+	    padding: 30px 28px;
+
+	    border-radius: 16px;
+	    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+	}
+
+	/* Title */
+	h2 {
+	    text-align: center;
+	    margin-bottom: 25px;
+	    font-weight: 600;
+	}
+
+	/* Lables */
+	label {
+	    display: block;
+	    margin-top: 14px;
+	    font-size: 13px;
+	    color: #555;
+	}
+
+	/* Inputs */
+	input, textarea, select {
+	    width: 100%;
+	    padding: 11px;
+	    margin-top: 6px;
+
+	    border-radius: 10px;
+	    border: 1px solid #ddd;
+
+	    font-size: 14px;
+	    transition: 0.2s;
+	}
+
+	/* Input Effects */
+	input:focus, textarea:focus, select:focus {
+	    border-color: #7c6cfc;
+	    outline: none;
+	    box-shadow: 0 0 0 3px rgba(124,108,252,0.1);
+	}
+
+	/* File Input */
+	input[type="file"] {
+	    padding: 8px;
+	}
+
+	/* Submit Button */
+	.submit-btn {
+	    width: 100%;
+	    margin-top: 20px;
+	    padding: 13px;
+
+	    border: none;
+	    border-radius: 12px;
+
+	    background: linear-gradient(135deg, #7c6cfc, #5a4dfc);
+	    color: white;
+
+	    font-size: 15px;
+	    font-weight: 500;
+
+	    cursor: pointer;
+	    transition: all 0.25s ease;
+
+	    box-shadow: 0 8px 20px rgba(124,108,252,0.3);
+	}
+
+	.submit-btn:hover {
+	    transform: translateY(-2px);
+	}
+
+	/* Success Message */
+	.success {
+	    text-align: center;
+	    margin-top: 12px;
+	    font-size: 14px;
+	    color: green;
+	}
+	</style>
+</head>
+
+<body>
+
+<button class="top-btn" onclick="goBack()">← Dashboard</button>
+
+<div class="container">
+    <h2>Add New Product</h2>
+
+   
+    <form onsubmit="addProduct(event)" enctype="multipart/form-data">
+
+        <label>Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Price:</label>
+        <input type="number" step="0.01" name="price" required>
+
+        <!-- Image  Upload -->
+        <label>Upload Image:</label>
+        <input type="file" name="image" accept="image/*" onchange="previewImage(event)" required>
+
+        <img id="previewImg" />
+
+        <label>Category:</label>
+        <select name="category" required>
+            <option value="">Select</option>
+            <option value="smartphone">Smartphone</option>
+            <option value="laptop">Laptop</option>
+            <option value="camera">Camera</option>
+            <option value="console">Gaming</option>
+            <option value="accessories">Accessories</option>
+			<option value="others">Others</option>
+        </select>
+
+        <label>Description:</label>
+        <textarea name="description"></textarea>
+
+        <button type="submit" class="submit-btn">Add Product</button>
+
+        <p class="success"></p>
+    </form>
+</div>
+
+<script>
+function goBack() {
+    window.location.href = "/dashboard";
+}
+
+/* Image Preview */
+function previewImage(event) {
+    const file = event.target.files[0];
+    const img = document.getElementById("previewImg");
+
+    if (file) {
+        img.src = URL.createObjectURL(file);
+        img.style.display = "block";
+    }
+}
+
+/* Add  Product Button */
+function addProduct(event) {
+    event.preventDefault();
+
+    const form = event.target;
+    const formData = new FormData(form);
+
+    fetch('/api/add-product', {
+        method: 'POST',
+        body: formData
+    })
+    .then(res => {
+        if (res.ok) {
+            form.querySelector(".success").innerText = "Product added!";
+            form.reset();
+            document.getElementById("previewImg").style.display = "none";
+        } else {
+            form.querySelector(".success").innerText = "Failed!";
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        form.querySelector(".success").innerText = "Error occurred!";
+    });
+}
+</script>
+
+</body>
+</html>

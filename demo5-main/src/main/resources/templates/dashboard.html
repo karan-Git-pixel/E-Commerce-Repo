@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/dashstyle.css}">
+</head>
+<body>
+
+<div class="header" >
+
+    <div class="header-left">
+        <h1>Add Items From Here</h1>
+        <p>Select items and add them to your User Page</p>
+    </div>
+	
+	
+
+	    <button class="customize-btn" onclick="goToCustomize()">
+	        ⚙ Customize Products
+	    </button>
+
+	    <button class="add-product-btn" onclick="goToAddProduct()">
+	         Add Product
+	    </button>
+
+	
+	
+    <div class="header-right">
+
+        <div class="order-wrapper">
+            <div id="order-btn">
+                📦 Orders Ready
+                <span id="order-count">0</span>
+            </div>
+
+            <div class="message-icon">
+                <i class="fas fa-envelope"></i>
+                <span id="message-count" class="badge">0</span>
+            </div>
+
+            <div id="message-dropdown" class="message-dropdown">
+                <h3>Messages</h3>
+                <div id="messages-list"></div>
+                <button class="clear-btn">Clear All</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="items" id="items-container">
+
+    <!-- Optional placeholder (keeps UI from looking empty initially) -->
+    <div class="item">
+        <h3 style="text-align:center; width:100%;">Loading products...</h3>
+    </div>
+
+</div>
+
+<script th:src="@{/js/dashboard.js}"></script>
+
+</body>
+</html>

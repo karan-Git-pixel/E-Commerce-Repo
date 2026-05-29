@@ -1,0 +1,440 @@
+<!DOCTYPE html> 
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Shopping Website</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/homedeli.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+    <style>
+    /* Profle  Modal Overlay */
+    #profile-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(5px);
+
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+    }
+
+    /* ModalBox */
+    .profile-box {
+        background: linear-gradient(135deg, #f3f0ff, #ffffff);
+        padding: 25px 30px;
+        border-radius: 16px;
+        width: 320px;
+        text-align: center;
+
+        box-shadow: 0 10px 30px rgba(90, 60, 200, 0.25);
+
+        position: relative;
+        animation: popup 0.3s ease;
+    }
+
+    @keyframes popup {
+        from {
+            transform: translateY(-20px) scale(0.9);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+    }
+
+    /* TITLE */
+    .profile-box h2 {
+        color: #5a3cc8;
+        margin-bottom: 10px;
+    }
+
+    /* TEXT */
+    .profile-box p {
+        margin: 8px 0;
+        color: #333;
+    }
+
+    /* CLOSE BUTTON */
+    .close-btn {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        font-size: 18px;
+        cursor: pointer;
+        color: #777;
+    }
+
+    .close-btn:hover {
+        color: #000;
+    }
+	
+	/* HERO BANNER */
+
+	.hero-banner{
+		
+		height: 520px;
+		
+	    margin: 25px;
+
+	    padding: 50px 60px;
+
+	    border-radius: 24px;
+
+	    display: flex;
+		flex: 1;
+	    justify-content: space-between;
+	    align-items: center;
+
+		background:
+		linear-gradient(
+			rgba(10,10,20,0.45),
+			rgba(20,20,40,0.45)
+		),
+		url('/img/HeroBanner.png');
+
+		background-size: cover;
+		
+		background-position: center right;
+		
+		background-repeat: no-repeat;
+
+	    color: white;
+
+		overflow: hidden;
+
+		position: relative;
+
+	    box-shadow:
+	    0 10px 40px rgba(99,102,241,0.25);
+	}
+
+	.hero-content{
+	    max-width: 550px;
+		background: rgba(0,0,0,0.25);
+
+		backdrop-filter: blur(10px);
+
+		padding: 35px;
+
+		border-radius: 20px;
+	}
+
+	.hero-content h1{
+	    font-size: 48px;
+	    margin-bottom: 18px;
+	}
+
+	.hero-content p{
+	    font-size: 18px;
+	    color: #d1d5db;
+
+	    line-height: 1.7;
+
+	    margin-bottom: 30px;
+	}
+
+	.hero-buttons{
+	    display: flex;
+	    gap: 15px;
+	}
+
+	.shop-btn{
+	    padding: 14px 28px;
+
+	    border: none;
+	    border-radius: 12px;
+
+	    background: #6366f1;
+	    color: white;
+
+	    font-size: 16px;
+	    font-weight: 600;
+
+	    cursor: pointer;
+
+	    transition: 0.3s ease;
+	}
+
+	.shop-btn:hover{
+	    background: #4f46e5;
+	    transform: translateY(-3px);
+	}
+
+	.deal-btn{
+	    padding: 14px 28px;
+
+	    border-radius: 12px;
+
+	    border: 1px solid rgba(255,255,255,0.2);
+
+	    background: transparent;
+
+	    color: white;
+
+	    cursor: pointer;
+
+	    transition: 0.3s ease;
+	}
+
+	.deal-btn:hover{
+	    background: rgba(255,255,255,0.1);
+	}
+
+	
+
+	@keyframes float{
+	    0%{
+	        transform: translateY(0px);
+	    }
+
+	    50%{
+	        transform: translateY(-10px);
+	    }
+
+	    100%{
+	        transform: translateY(0px);
+	    }
+	}
+	
+	.hide-banner{
+	    opacity: 0;
+
+	    transform: translateY(-30px);
+
+	    transition: 0.5s ease;
+
+	    height: 0;
+
+	    overflow: hidden;
+
+	    margin: 0;
+	    padding: 0;
+	}
+    </style>
+
+</head>
+
+<body>
+
+<!-- TOAST -->
+<div id="toast-container"></div>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo">
+        <h2 class="site-name">Welcome to ThinkCart</h2>
+        <img th:src="@{/img/7835563.png}" alt="logo">
+    </div>
+
+    <!-- SEARCH -->
+    <div id="searchbar">
+        <input type="text" id="search-bar" placeholder="Search..." onkeyup="filterItems()">
+        <button>Search</button>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="/product">Products</a></li>
+            <li><a href="/contributors">About Us</a></li>
+            <li><a href="/contact">Contact Support</a></li>
+            <li>
+                <a href="/cart" class="cart-link-header">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count" class="cart-badge">0</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- USER MENU -->
+    <div class="user-menu">
+        <i class="fa-solid fa-user" onclick="toggleUserMenu()"></i>
+
+        <div id="user-dropdown" class="dropdown">
+            <p class="user-name">Hi, <span id="user-display">Guest</span> 👋</p>
+
+            <a href="javascript:void(0)" onclick="openProfile()">👤 Profile</a>
+            <a href="/orders">📦 My Orders</a>
+            <a href="#" onclick="logout()">🚪 Logout</a>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- MAIN -->
+<div class="container">
+	
+	<div class="top-section">
+		
+    <div id="classFilter">
+        <div class="filterHeader">CATEGORY</div>
+
+		<div id="all" class="filterItem" onclick="showAll()">All</div>
+
+		<div id="smartphone" class="filterItem" onclick="addFilter(this.id, 'smartphone')">Smartphones</div>
+
+		<div id="laptop" class="filterItem" onclick="addFilter(this.id, 'laptop')">Laptops</div>
+
+		<div id="camera" class="filterItem" onclick="addFilter(this.id, 'camera')">Camera</div>
+
+		<div id="console" class="filterItem" onclick="addFilter(this.id, 'console')">Gaming</div>
+
+		<div id="accessories" class="filterItem" onclick="addFilter(this.id, 'accessories')">Accessories</div>
+
+		<div id="others" class="filterItem" onclick="addFilter(this.id, 'others')">Others</div>
+        <div class="cart-section">
+            <a href="/cart" class="cart-link">
+                <i class="fa-solid fa-cart-shopping"></i> View Cart
+            </a>
+        </div>
+    </div>
+	
+	<div class="main-content">
+	
+	<!-- HERO BANNER -->
+	<section class="hero-banner" id="heroBanner">
+
+	    <div class="hero-content">
+	        <h1>Upgrade Your Lifestyle With ThinkCart</h1>
+
+	        <p>
+	            Discover premium gadgets, smart devices,
+	            gaming accessories, latest electronics and daily use Products
+	            only on ThinkCart.
+	        </p>
+
+	        <div class="hero-buttons">
+				<button class="shop-btn" onclick="showProducts()">
+				    Shop Now
+				</button>
+	        </div>
+	    </div>
+
+
+	</section>
+	
+    <div id="articles">
+        <div id="articlesHeader">
+            <h2>ALL: <span id="count">0 results</span></h2>
+        </div>
+
+        <div class="items"></div>
+    </div>
+</div>
+</div>
+
+
+
+<!-- PROFILE MODAL -->
+<div id="profile-modal" onclick="closeProfile()">
+    <div class="profile-box" onclick="event.stopPropagation()">
+        <span class="close-btn" onclick="closeProfile()">×</span>
+
+        <h2>👤 My Profile</h2>
+
+        <p><strong>Name:</strong> <span id="profile-name">You</span></p>
+        <p><strong>Email:</strong> <span id="profile-email">Your Email</span></p>
+    </div>
+</div>
+
+
+
+<!-- SCRIPT -->
+<script>
+let currentUser = null;
+
+// Load user
+document.addEventListener("DOMContentLoaded", () => {
+    fetch("/api/user")
+        .then(res => res.json())
+        .then(user => {
+            if (user) {
+                currentUser = user;
+                document.getElementById("user-display").innerText = user.username;
+            }
+        })
+        .catch(() => {
+            document.getElementById("user-display").innerText = "Guest";
+        });
+});
+
+// Dropdown
+function toggleUserMenu() {
+    const menu = document.getElementById("user-dropdown");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+// Open modal
+function openProfile() {
+    document.getElementById("profile-modal").style.display = "flex";
+
+    fetch("/api/user")
+        .then(res => res.json())
+        .then(user => {
+            if (user) {
+                document.getElementById("profile-name").innerText = user.username;
+                document.getElementById("profile-email").innerText = user.email;
+            }
+        });
+}
+
+// Close modal
+function closeProfile() {
+    document.getElementById("profile-modal").style.display = "none";
+}
+
+// Logout
+function logout() {
+    localStorage.clear();
+    window.location.href = "/";
+}
+</script>
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-section">
+            <h3>ThinkCart</h3>
+            <p>Your one-stop shop for everyday essentials and gadgets.</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <a href="/newpage">Home</a>
+            <a href="/product">Products</a>
+            <a href="/orders">My Orders</a>
+            <a href="/contributors">About Us</a>
+        </div>
+
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <p>Email: support@thinkcart.com</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Follow Us</h4>
+            <p>Instagram | LinkedIn | GitHub</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 ThinkCart. All rights reserved.
+    </div>
+</footer>
+
+<script th:src="@{/js/newfile.js?v=2}"></script>
+
+</body>
+</html>

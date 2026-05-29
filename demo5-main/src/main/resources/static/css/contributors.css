@@ -1,0 +1,151 @@
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: linear-gradient(135deg, #f0eeff, #f9f9ff);
+    margin: 0;
+    padding: 0;
+}
+
+/* container */
+.container {
+    width: 90%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* title */
+h1 {
+    color: #1a1a2e;
+    margin-bottom: 25px;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+/* about us card */
+.about-card {
+    background: #ffffff;
+    max-width: 850px;
+    margin: 0 auto 40px;
+    padding: 30px 35px;
+    border-radius: 18px;
+
+    border: 1px solid #ece9ff;
+    box-shadow: 0 12px 40px rgba(124, 108, 252, 0.12);
+
+    text-align: left;
+
+    animation: fadeInUp 0.6s ease;
+    transition: all 0.3s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 50px rgba(124, 108, 252, 0.18);
+}
+
+/* ABOUT TITLE */
+.about-card h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #1a1a2e;
+    font-weight: 600;
+}
+
+/* TEXT */
+.about-card p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+/* about card- tech */
+.about-card .tech {
+    margin-top: 10px;
+    color: #7c6cfc;
+    font-weight: 600;
+}
+
+/* contributors section */
+.contributors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+/* contributor card */
+.contributor-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    width: 220px;
+
+    border: 1px solid #ece9ff;
+    box-shadow: 0 8px 25px rgba(124, 108, 252, 0.1);
+
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+
+    transition: all 0.3s ease;
+}
+
+.contributor-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 14px 35px rgba(124, 108, 252, 0.2);
+}
+
+/* PROFILE IMAGE */
+.contributor-card img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin-bottom: 12px;
+    object-fit: cover;
+
+    border: 3px solid #7c6cfc;
+}
+
+/* NAME */
+.contributor-card h3 {
+    margin: 8px 0;
+    font-size: 16px;
+    color: #1a1a2e;
+    font-weight: 600;
+}
+
+/* ROLE */
+.contributor-card p {
+    font-size: 13px;
+    color: #777;
+}
+
+/* keyframe */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* responsive UI */
+@media (max-width: 768px) {
+    .about-card {
+        padding: 20px;
+    }
+
+    .contributors {
+        gap: 15px;
+    }
+
+    .contributor-card {
+        width: 100%;
+        max-width: 280px;
+    }
+}

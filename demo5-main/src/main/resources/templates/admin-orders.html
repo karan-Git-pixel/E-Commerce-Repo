@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Orders</title>
+
+   
+    <link rel="stylesheet" th:href="@{/css/admin-orders.css}">
+</head>
+
+<body>
+	<button onclick="goToDashboard()" class="back-btn">
+	    ⬅ Back
+	</button>
+<div class="container">
+    <h1>📦 Admin - Orders</h1>
+    <div id="orders-container"></div>
+</div>
+
+<!-- JavaScript  Link -->
+<script th:src="@{/js/admin-order.js}"></script>
+
+
+</body>
+</html>

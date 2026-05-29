@@ -1,0 +1,172 @@
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/welcome.css}">
+
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+		<button class="admin-btn" onclick="flipCard()">Admin Login</button>
+    </div>
+	
+	<div class="welcome-header">
+	    <img src="https://cdn-icons-png.flaticon.com/512/263/263142.png" class="logo">
+	    <h1>ThinkCart</h1>
+	    <p>Welcome back! Discover amazing deals today</p>
+	</div>
+	
+    <!-- CENTERED CONTENT -->
+    <div class="container">
+        <div class="card" id="card">
+
+    <!-- USER SIDE -->
+    <div class="face">
+
+        <!-- LOGIN -->
+        <div id="loginBox">
+            <h2>User Login</h2>
+
+            <input type="text" id="loginUsername" placeholder="Username">
+            <input type="password" id="loginPassword" placeholder="Password">
+
+            <button onclick="userLogin()">Login</button>
+
+            <div class="link" onclick="showRegister()">Create Account</div>
+        </div>
+
+        <!-- REGISTER -->
+        <div id="registerBox" class="hidden">
+            <h2>Register</h2>
+
+            <input type="text" id="regUsername" placeholder="Username">
+            <input type="email" id="regEmail" placeholder="Email">
+            <input type="password" id="regPassword" placeholder="Password">
+
+            <button onclick="registerUser()">Register</button>
+
+            <div class="link" onclick="showLogin()">Back to Login</div>
+        </div>
+
+    </div>
+
+    <!-- ADMIN SIDE -->
+    <div class="face back">
+
+        <h2>Admin Login</h2>
+
+        <input type="text" id="adminUsername" placeholder="Admin Username">
+        <input type="password" id="adminPassword" placeholder="Password">
+
+        <button onclick="adminLogin()">Login</button>
+
+        <div class="link" onclick="flipCard()">Back to User</div>
+
+    </div>
+
+</div>
+</div>
+
+<script>
+function flipCard() {
+    document.getElementById("card").classList.toggle("flip");
+}
+
+function showRegister() {
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("registerBox").classList.remove("hidden");
+}
+
+function showLogin() {
+    document.getElementById("registerBox").classList.add("hidden");
+    document.getElementById("loginBox").classList.remove("hidden");
+}
+
+function userLogin() {
+    const username = document.getElementById("loginUsername").value;
+    const password = document.getElementById("loginPassword").value;
+
+    fetch("/api/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/x-www-form-urlencoded"},
+        body: `username=${username}&password=${password}`
+    })
+    .then(res => {
+        if (!res.ok) {
+            throw new Error("Invalid login");
+        }
+        return res.json(); // 
+    })
+    .then(user => {
+
+        // Stores User Data
+        localStorage.setItem("userId", user.id);
+        localStorage.setItem("username", user.username);
+        localStorage.setItem("email", user.email);
+
+        // Redirect
+        window.location.href = "/newpage";
+    })
+    .catch(err => {
+        alert("Invalid username or password");
+    });
+}
+
+function registerUser() {
+    const user = {
+        username: document.getElementById("regUsername").value,
+        email: document.getElementById("regEmail").value,
+        password: document.getElementById("regPassword").value
+    };
+
+    fetch("/api/register", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(user)
+    })
+    .then(res => res.json()) // 
+    .then(user => {
+
+        // Auto Login After Register
+        localStorage.setItem("userId", user.id);
+        localStorage.setItem("username", user.username);
+        localStorage.setItem("email", user.email);
+
+        window.location.href = "/newpage";
+    })
+    .catch(() => {
+        alert("Registration failed");
+    });
+}
+
+function adminLogin() {
+    const username = document.getElementById("adminUsername").value;
+    const password = document.getElementById("adminPassword").value;
+
+    fetch("/api/admin", {
+        method: "POST",
+        headers: {"Content-Type": "application/x-www-form-urlencoded"},
+        body: `username=${username}&password=${password}`
+    })
+    .then(res => {
+        if (res.ok) {
+            window.location.href = "/dashboard";
+        } else {
+            alert("Invalid Admin Credentials");
+        }
+    });
+}
+</script>
+
+</body>
+</html>
